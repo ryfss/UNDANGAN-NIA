@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>The Wedding of Ricky & Nia</title>
+
+  <!-- Google Fonts: Dancing Script, Caveat, Playfair Display, Plus Jakarta Sans, Amiri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Caveat:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF5EE',
+            paperAlt: '#F4ECE2',
+            burgundy: {
+              DEFAULT: '#7D1928',
+              dark: '#58101C',
+              soft: '#A33847',
+              blush: '#E8C2C6',
+              light: '#F5E1E3'
+            },
+            gold: '#C5A059',
+            ink: '#3B1A20'
+          },
+          fontFamily: {
+            script: ['Dancing Script', 'cursive'],
+            hand: ['Caveat', 'cursive'],
+            serif: ['Playfair Display', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            arabic: ['Amiri', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- AOS (Animate on Scroll) -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="antialiased selection:bg-[#7D1928] selection:text-white overflow-hidden">
+
+  <!-- AUDIO ELEMENT -->
+  <audio id="wedding-audio" loop preload="auto">
+    <source src="assets/audio/nadin-amizah.m4a" type="audio/mp4">
+    <source src="assets/audio/wedding-song.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- ========================================================================= -->
+  <!-- 1. COVER / WELCOME OVERLAY SCREEN (Editorial Scrapbook Style) -->
+  <!-- ========================================================================= -->
+  <div id="cover-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-[#240B10] overflow-hidden">
+    <div class="relative w-full max-w-[460px] h-full bg-paper shadow-2xl overflow-y-auto overflow-x-hidden flex flex-col justify-between px-6 pt-8 pb-5 text-center">
+
+      <!-- Floating Hand-Drawn Hearts -->
+      <svg class="absolute top-28 left-6 w-7 h-7 text-[#7D1928]/40 animate-float-heart pointer-events-none" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M16 27C16 27 4 19 4 11.5C4 7.8 6.8 5 10.2 5C12.6 5 14.8 6.4 16 8.4C17.2 6.4 19.4 5 21.8 5C25.2 5 28 7.8 28 11.5C28 19 16 27 16 27Z"/>
+      </svg>
+      <svg class="absolute top-36 right-7 w-6 h-6 text-[#7D1928]/55 animate-float-heart-delayed pointer-events-none" viewBox="0 0 32 32" fill="currentColor">
+        <path d="M16 26.5C16 26.5 4.5 18.8 4.5 11.5C4.5 7.9 7.2 5.2 10.5 5.2C12.8 5.2 14.8 6.5 16 8.5C17.2 6.5 19.2 5.2 21.5 5.2C24.8 5.2 27.5 7.9 27.5 11.5C27.5 18.8 16 26.5 16 26.5Z"/>
+      </svg>
+      <svg class="absolute top-52 left-4 w-5 h-5 text-[#A33847]/70 animate-float-heart-delayed pointer-events-none" viewBox="0 0 32 32" fill="currentColor">
+        <path d="M16 26.5C16 26.5 4.5 18.8 4.5 11.5C4.5 7.9 7.2 5.2 10.5 5.2C12.8 5.2 14.8 6.5 16 8.5C17.2 6.5 19.2 5.2 21.5 5.2C24.8 5.2 27.5 7.9 27.5 11.5C27.5 18.8 16 26.5 16 26.5Z"/>
+      </svg>
+
+      <!-- Top Typewriter Title -->
+      <div class="relative z-10 mt-1">
+        <p id="cover-typewriter" class="font-hand text-lg tracking-[0.22em] uppercase text-[#7D1928] font-bold min-h-[28px] typewriter-cursor">
+          THIS COUPLE IS
+        </p>
+        <h1 class="font-script text-[46px] leading-tight text-[#7D1928] drop-shadow-sm -mt-1">
+          Getting Married!
+        </h1>
+      </div>
+
+      <!-- Center Arch Photo Flanked by Names -->
+      <div class="relative z-10 my-3 flex items-center justify-center gap-2.5">
+        <span class="font-hand text-2xl sm:text-[26px] font-bold text-[#7D1928] -rotate-6 select-none" data-bind="groom-nickname">Ricky</span>
+
+        <div class="relative w-[176px] sm:w-[190px] flex-shrink-0">
+          <!-- Little double hearts above frame -->
+          <div class="flex justify-center gap-1 -mb-2 relative z-10">
+            <svg class="w-4 h-4 text-[#7D1928] -rotate-12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.7-9.5-9.2C1 8.3 3.2 5 6.6 5c2 0 3.7 1.1 4.6 2.7h1.6C13.7 6.1 15.4 5 17.4 5 20.8 5 23 8.3 21.5 11.8 19.5 16.3 12 21 12 21z"/></svg>
+            <svg class="w-5 h-5 text-[#A33847] rotate-12 -mt-1" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.7-9.5-9.2C1 8.3 3.2 5 6.6 5c2 0 3.7 1.1 4.6 2.7h1.6C13.7 6.1 15.4 5 17.4 5 20.8 5 23 8.3 21.5 11.8 19.5 16.3 12 21 12 21z"/></svg>
+          </div>
+          <div class="cover-arch-frame">
+            <div class="cover-arch-inner">
+              <img id="cover-bg-image" src="assets/images/cover.jpg" alt="Ricky & Nia" class="w-full h-full object-cover">
+            </div>
+          </div>
+        </div>
+
+        <span class="font-hand text-2xl sm:text-[26px] font-bold text-[#7D1928] rotate-6 select-none" data-bind="bride-nickname">Nia</span>
+      </div>
+
+      <!-- Blush Watercolor Brush Quote -->
+      <div class="relative z-10 mx-auto max-w-[330px] brush-stroke-blush px-5 py-3 my-2">
+        <p class="font-hand text-[17px] leading-snug text-[#58101C] font-semibold">
+          "A celebration of love, laughter and our forever beginning"
+        </p>
+      </div>
+
+      <!-- Date & Guest Name Ticket -->
+      <div class="relative z-10 space-y-2.5 my-1">
+        <p class="font-hand text-xl tracking-[0.18em] text-[#7D1928] font-bold">
+          27 . 03 . 2027
+        </p>
+
+        <div class="dashed-note-box max-w-[270px] mx-auto px-4 py-2.5">
+          <p class="text-[10px] uppercase tracking-[0.2em] text-[#78555B]">Kepada Yth.</p>
+          <h3 id="guest-name" class="font-serif font-bold text-base text-[#58101C] mt-0.5">Bapak / Ibu / Saudara/i</h3>
+        </div>
+      </div>
+
+      <!-- Open Invitation Pill CTA -->
+      <div class="relative z-10 mt-3 mb-2">
+        <button id="btn-open-invitation" class="btn-burgundy-glow inline-flex items-center gap-2 px-8 py-3 rounded-full bg-[#7D1928] hover:bg-[#58101C] text-[#FAF5EE] font-hand text-xl tracking-wide active:scale-95 transition-all duration-300 shadow-lg cursor-pointer">
+          <i data-lucide="mail-open" class="w-4 h-4"></i>
+          <span>Open Invitation</span>
+        </button>
+      </div>
+
+      <!-- Bottom Wavy Heart Ribbon -->
+      <div class="relative z-10 -mx-6 mt-1">
+        <svg class="w-full h-7 text-[#7D1928]" viewBox="0 0 400 32" fill="none" preserveAspectRatio="none">
+          <path d="M0,20 Q40,8 80,20 T160,20 T192,18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M208,18 Q240,26 280,16 T360,20 T400,16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M200,22 C200,22 190,15 190,10.5 C190,7.5 192.5,5.5 195,5.5 C197.2,5.5 199,7 200,8.8 C201,7 202.8,5.5 205,5.5 C207.5,5.5 210,7.5 210,10.5 C210,15 200,22 200,22 Z" stroke="currentColor" stroke-width="1.8" fill="#FAF5EE"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ========================================================================= -->
+  <!-- MAIN INVITATION FRAME (Mobile Container) -->
+  <!-- ========================================================================= -->
+  <div class="invitation-frame bg-paper text-ink relative overflow-hidden">
+
+    <!-- FLOATING MINI MUSIC BUTTON (Visible when scrolling) -->
+    <button id="btn-toggle-audio" class="fixed top-4 right-4 sm:right-[calc(50%-212px)] z-40 w-10 h-10 rounded-full bg-[#7D1928]/90 text-[#FAF5EE] backdrop-blur-md border border-[#E8C2C6]/50 flex items-center justify-center shadow-lg transition-transform active:scale-90" title="Audio Player">
+      <i data-lucide="disc" class="w-5 h-5"></i>
+    </button>
+
+
+    <!-- ========================================================================= -->
+    <!-- 2. HERO: SCALLOPED MUSIC PLAYER + RED STRING OF FATE + VERSE -->
+    <!-- ========================================================================= -->
+    <section id="hero" class="relative pt-10 pb-12 px-5 bg-paper text-center overflow-hidden">
+
+      <!-- Scalloped Postage-Stamp Interactive Music Player (Inspired by Video 00:03-00:06) -->
+      <div class="max-w-[295px] mx-auto relative z-10" data-aos="zoom-in" data-aos-duration="800">
+        <div id="music-card" class="scalloped-card">
+          <div class="scalloped-inner">
+            <div class="flex items-center gap-3 text-left">
+              <!-- Couple Song Thumbnail -->
+              <div class="w-12 h-12 rounded-lg overflow-hidden border border-[#7D1928]/25 flex-shrink-0 bg-[#F5E1E3]">
+                <img id="hero-main-image" src="assets/images/hero.jpg" alt="Song Cover" class="w-full h-full object-cover">
+              </div>
+              <!-- Song Title & Equalizer -->
+              <div class="flex-1 min-w-0">
+                <p id="audio-artist" class="text-[10px] font-bold uppercase tracking-widest text-[#7D1928] truncate">NADIN AMIZAH</p>
+                <p id="audio-title" class="font-hand text-[17px] leading-tight text-[#3B1A20] truncate">- Semua Aku Dirayakan</p>
+                <!-- Progress Bar -->
+                <div class="w-full h-1 bg-[#E8C2C6]/60 rounded-full mt-1.5 overflow-hidden">
+                  <div id="audio-progress" class="h-full w-0 bg-[#7D1928] rounded-full transition-all duration-300"></div>
+                </div>
+              </div>
+              <!-- Mini Equalizer -->
+              <div id="music-eq" class="flex items-end gap-[2px] h-5 pb-0.5">
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+                <span class="eq-bar"></span>
+              </div>
+            </div>
+
+            <!-- Player Controls -->
+            <div class="flex items-center justify-center gap-6 mt-3 pt-2 border-t border-[#7D1928]/15 text-[#7D1928]">
+              <button id="btn-audio-restart" class="hover:scale-110 active:scale-95 transition-transform p-1" title="Ulangi Lagu">
+                <i data-lucide="skip-back" class="w-4 h-4 fill-current"></i>
+              </button>
+              <button id="btn-audio-playpause" class="w-9 h-9 rounded-full bg-[#7D1928] text-[#FAF5EE] flex items-center justify-center shadow-md hover:bg-[#58101C] active:scale-90 transition-all" title="Play / Pause">
+                <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
+              </button>
+              <button id="btn-audio-mute" class="hover:scale-110 active:scale-95 transition-transform p-1" title="Mute / Unmute">
+                <i data-lucide="volume-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <p class="font-hand text-[17px] text-[#7D1928] mt-4 leading-snug">
+          Turn on the music and enjoy<br>our invitation experience
+        </p>
+      </div>
+
+      <!-- Red String of Fate Hands Illustration (Video 00:03-00:10) -->
+      <div class="relative -mx-5 my-4" data-aos="fade-up" data-aos-duration="900">
+        <svg class="w-full h-auto max-h-[155px]" viewBox="0 0 460 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Left Hand (Line art sleeve & pinky) -->
+          <path d="M-5,140 C12,136 28,116 36,92 C42,74 44,58 50,48 C54,41 62,40 65,45 C68,50 62,62 56,74" stroke="#7D1928" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M36,92 C44,82 55,70 66,64 C71,61 76,64 74,69 C71,76 60,86 52,94" stroke="#7D1928" stroke-width="2" stroke-linecap="round"/>
+          <path d="M52,94 C60,87 72,78 80,75 C84,74 87,78 83,82 C76,90 62,102 52,110 C40,120 26,135 8,148" stroke="#7D1928" stroke-width="2" stroke-linecap="round"/>
+          <path d="M58,44 C62,32 70,22 76,24 C81,26 78,38 70,50" stroke="#7D1928" stroke-width="2.2" stroke-linecap="round"/>
+
+          <!-- Right Hand (Solid burgundy sleeve + line hand & pinky) -->
+          <path d="M465,58 C446,66 430,84 422,110 C418,125 416,142 426,155 L465,155 Z" fill="#7D1928"/>
+          <path d="M430,86 C422,70 416,52 408,40 C404,34 396,35 395,41 C394,48 402,62 409,75" stroke="#7D1928" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M409,75 C401,67 390,58 382,56 C377,55 375,60 379,64 C386,72 399,82 408,92" stroke="#7D1928" stroke-width="2" stroke-linecap="round"/>
+          <path d="M402,38 C397,26 389,18 383,21 C378,24 383,37 391,48" stroke="#7D1928" stroke-width="2.2" stroke-linecap="round"/>
+
+          <!-- Red String of Fate looping into a heart -->
+          <path class="red-string-path" d="M74,34 C128,74 176,104 222,100 C246,98 256,82 246,70 C238,61 227,67 229,77 C231,66 219,60 212,70 C203,83 216,102 238,103 C286,105 338,72 386,32" stroke="#7D1928" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <!-- Couple Names & Opening Verse -->
+      <div class="max-w-[330px] mx-auto -mt-2" data-aos="fade-up" data-aos-delay="100">
+        <h2 class="font-hand text-3xl font-bold text-[#7D1928] tracking-wide mb-2">
+          <span data-bind="groom-nickname">Ricky</span> &amp; <span data-bind="bride-nickname">Nia</span>
+        </h2>
+        <p id="hero-quote-text" class="font-hand text-[17px] leading-relaxed text-[#58101C]">
+          "And of His signs is that He created for you from yourselves mates that you may find tranquility in them; and He placed between you affection and mercy."
+        </p>
+        <p class="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#7D1928]/80 mt-2">
+          QS. Ar-Rum : 21 • <span class="normal-case tracking-normal">#PilihanSatuTujuan</span>
+        </p>
+      </div>
+    </section>
+
+
+    <!-- ========================================================================= -->
+    <!-- 3. BRIDE & GROOM (Ornate Oval Frames — Alternating Staggered Layout) -->
+    <!-- ========================================================================= -->
+    <section id="couple" class="py-12 px-5 bg-paper text-center relative overflow-hidden">
+      <div class="mb-8" data-aos="fade-up">
+        <h2 class="font-script text-[42px] text-[#7D1928] leading-none">Bride And Groom</h2>
+        <p class="text-xs text-[#78555B] mt-2 max-w-[300px] mx-auto leading-relaxed">
+          Assalamu'alaikum Wr. Wb. Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i pada pernikahan kami:
+        </p>
+      </div>
+
+      <!-- Bride Row (Left Oval Photo, Right Details — like Video 00:09) -->
+      <div class="flex items-center justify-between gap-4 max-w-[385px] mx-auto mb-10 text-left" data-aos="fade-right">
+        <div class="oval-frame-wrap">
+          <div class="oval-frame-ring"></div>
+          <!-- Decorative small floral crown top -->
+          <svg class="absolute -top-3 left-1/2 -translate-x-1/2 w-10 h-6 text-[#7D1928] z-10" viewBox="0 0 48 24" fill="currentColor">
+            <circle cx="24" cy="10" r="3.5"/>
+            <path d="M10,16 Q16,8 21,12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <path d="M38,16 Q32,8 27,12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <circle cx="13" cy="12" r="2"/>
+            <circle cx="35" cy="12" r="2"/>
+          </svg>
+          <div class="oval-photo-mask">
+            <img id="bride-photo" src="assets/images/bride.jpg" alt="Nia Febriana" class="w-full h-full object-cover">
+          </div>
+        </div>
+
+        <div class="flex-1 text-center">
+          <h3 class="font-hand text-[24px] font-bold text-[#7D1928] leading-tight" data-bind="bride-fullname">Nia Febriana, S.Pd</h3>
+          <p class="font-hand text-[16px] text-[#58101C] mt-1.5 leading-snug" data-bind="bride-parents">
+            Putri pertama dari Bpk. Bambang Sutrisno &amp; Ibu Siti Aminah
+          </p>
+          <a id="bride-ig-link" href="#" target="_blank" class="inline-flex items-center gap-1.5 mt-2.5 px-3 py-1 rounded-full bg-[#F5E1E3] hover:bg-[#E8C2C6] text-[#7D1928] text-[11px] font-semibold transition-colors">
+            <i data-lucide="instagram" class="w-3 h-3"></i>
+            <span>@niafebriana</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Groom Row (Left Details, Right Oval Photo — like Video 00:11) -->
+      <div class="flex items-center justify-between gap-4 max-w-[385px] mx-auto mb-10 text-right" data-aos="fade-left">
+        <div class="flex-1 text-center">
+          <h3 class="font-hand text-[24px] font-bold text-[#7D1928] leading-tight" data-bind="groom-fullname">Ricky Suprianto, S.Kom</h3>
+          <p class="font-hand text-[16px] text-[#58101C] mt-1.5 leading-snug" data-bind="groom-parents">
+            Putra kedua dari Bpk. H. Hendra Wijaya &amp; Ibu Hj. Ratna Sari
+          </p>
+          <a id="groom-ig-link" href="#" target="_blank" class="inline-flex items-center gap-1.5 mt-2.5 px-3 py-1 rounded-full bg-[#F5E1E3] hover:bg-[#E8C2C6] text-[#7D1928] text-[11px] font-semibold transition-colors">
+            <i data-lucide="instagram" class="w-3 h-3"></i>
+            <span>@rickysuprianto</span>
+          </a>
+        </div>
+
+        <div class="oval-frame-wrap">
+          <div class="oval-frame-ring"></div>
+          <svg class="absolute -top-3 left-1/2 -translate-x-1/2 w-10 h-6 text-[#7D1928] z-10" viewBox="0 0 48 24" fill="currentColor">
+            <circle cx="24" cy="10" r="3.5"/>
+            <path d="M10,16 Q16,8 21,12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <path d="M38,16 Q32,8 27,12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <circle cx="13" cy="12" r="2"/>
+            <circle cx="35" cy="12" r="2"/>
+          </svg>
+          <div class="oval-photo-mask">
+            <img id="groom-photo" src="assets/images/groom.jpg" alt="Ricky Suprianto" class="w-full h-full object-cover">
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashed Handwritten Invitation Note Box (Video 00:12) -->
+      <div class="dashed-note-box max-w-[330px] mx-auto px-5 py-3.5" data-aos="zoom-in">
+        <p class="font-hand text-[17px] text-[#58101C] leading-snug">
+          Because love brought us here... we invite you to celebrate the beginning of our forever.
+        </p>
+      </div>
+    </section>
+
+
+    <!-- ========================================================================= -->
+    <!-- 4. SAVE THE DATE CALENDAR STRIP + TORN-PAPER BURGUNDY EVENT & COUNTDOWN -->
+    <!-- ========================================================================= -->
+    <section id="event" class="pt-10 bg-paper relative overflow-hidden">
+      <!-- Save The Date Header with Hand-Drawn Calendar Icon -->
+      <div class="flex items-center justify-center gap-3 px-5 mb-5" data-aos="fade-up">
+        <svg class="w-16 h-16 text-[#3B1A20] -rotate-6 flex-shrink-0" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8" y="14" width="46" height="40" rx="5" fill="#FAF5EE"/>
+          <path d="M8 25H54"/>
+          <path d="M20 8V18M32 8V18M44 8V18"/>
+          <path d="M31 46C31 46 21 39.5 21 34C21 31.2 23.2 29 25.8 29C27.8 29 29.6 30.2 31 32C32.4 30.2 34.2 29 36.2 29C38.8 29 41 31.2 41 34C41 39.5 31 46 31 46Z" stroke="#7D1928" fill="#F5E1E3"/>
+        </svg>
+        <div class="text-left">
+          <h2 class="font-script text-[40px] leading-[0.95] text-[#7D1928]">Save<br>The Date!</h2>
+        </div>
+      </div>
+
+      <!-- 3-Column Editorial Calendar Strip (Video 00:13-00:15) -->
+      <div class="px-4 mb-6" data-aos="fade-up" data-aos-delay="100">
+        <div class="flex items-center justify-between px-2 mb-1.5 font-hand text-xl font-bold text-[#58101C]">
+          <span>March</span>
+          <span>2027</span>
+        </div>
+        <div class="grid grid-cols-3 border-y border-[#7D1928]/40 text-center">
+          <!-- Day 1: Friday 26 -->
+          <div class="py-2 border-r border-[#7D1928]/30">
+            <div class="font-hand text-lg text-[#78555B] border-b border-[#7D1928]/30 pb-1">Friday</div>
+            <div class="py-4 font-hand text-2xl text-[#78555B]">26</div>
+          </div>
+          <!-- Day 2: Saturday 27 (Heart Highlight - Akad) -->
+          <div class="py-2 border-r border-[#7D1928]/30 relative">
+            <div class="font-hand text-lg font-bold text-[#7D1928] border-b border-[#7D1928]/30 pb-1">Saturday</div>
+            <div class="py-4 relative flex flex-col items-center justify-center">
+              <svg class="w-16 h-14 text-[#7D1928] absolute" viewBox="0 0 80 72" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+                <path d="M40,62 C40,62 10,44 10,24 C10,13 18,7 27,8 C33,8.5 37,13 40,18 C43,13 48,8 55,8 C64,8 71,15 70,25 C69,43 40,62 40,62 Z"/>
+              </svg>
+              <span class="font-hand text-2xl font-bold text-[#7D1928] relative z-10">27</span>
+              <span class="text-[9px] uppercase tracking-wider font-bold text-[#7D1928] mt-3">Akad</span>
+            </div>
+          </div>
+          <!-- Day 3: Sunday 28 (Heart Highlight - Resepsi) -->
+          <div class="py-2 relative">
+            <div class="font-hand text-lg font-bold text-[#7D1928] border-b border-[#7D1928]/30 pb-1">Sunday</div>
+            <div class="py-4 relative flex flex-col items-center justify-center">
+              <svg class="w-16 h-14 text-[#A33847] absolute" viewBox="0 0 80 72" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="4 2" stroke-linecap="round">
+                <path d="M40,62 C40,62 10,44 10,24 C10,13 18,7 27,8 C33,8.5 37,13 40,18 C43,13 48,8 55,8 C64,8 71,15 70,25 C69,43 40,62 40,62 Z"/>
+              </svg>
+              <span class="font-hand text-2xl font-bold text-[#7D1928] relative z-10">28</span>
+              <span class="text-[9px] uppercase tracking-wider font-bold text-[#A33847] mt-3">Resepsi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Torn-Paper Top Brush Edge -->
+      <svg class="w-full h-9 block text-[#7D1928] -mb-px" viewBox="0 0 460 40" preserveAspectRatio="none" fill="currentColor">
+        <path d="M0,26 Q25,14 55,22 T115,16 T178,24 T245,10 T312,22 T380,14 T460,24 L460,40 L0,40 Z"/>
+      </svg>
+
+      <!-- Deep Burgundy Event Details + Vertical Live Countdown (Video 00:16-00:19) -->
+      <div class="bg-burgundy-brush text-[#FAF5EE] px-5 py-8 relative">
+        <div class="flex items-stretch gap-3">
+          <!-- Left Side: Events List -->
+          <div id="events-container" class="flex-1 space-y-6 text-left pr-2">
+            <!-- Rendered dynamically from config.js (with fallback below) -->
+            <div data-aos="fade-right">
+              <h3 class="font-script text-[30px] leading-tight text-white">Akad Nikah</h3>
+              <p class="font-hand text-[17px] text-[#F5E1E3] mt-1">Sabtu, 27 Maret 2027</p>
+              <p class="text-xs text-[#E8C2C6] font-medium">08:00 - 11:00 WIB</p>
+              <p class="text-xs font-semibold text-white mt-2">Masjid Agung Al-Falah</p>
+              <p class="text-[11px] text-[#E8C2C6]/90 leading-relaxed">Jl. Pemuda No. 45, Kebayoran Baru, Jakarta Selatan</p>
+              <a href="https://maps.google.com/?q=Masjid+Agung+Al+Falah" target="_blank" class="inline-flex items-center gap-1.5 mt-3 px-4 py-1.5 rounded-full bg-[#FAF5EE] text-[#7D1928] text-[11px] font-bold hover:bg-[#F5E1E3] transition-colors shadow">
+                <i data-lucide="map-pin" class="w-3 h-3"></i>
+                <span>See Location</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Side: Stacked Live Countdown + Rotated Vertical Text -->
+          <div class="flex items-center gap-2.5 pl-3 border-l border-white/20" data-aos="fade-left">
+            <div class="flex flex-col justify-center space-y-3 text-center min-w-[54px]">
+              <div>
+                <span id="cd-days" class="font-serif text-2xl font-bold block leading-none">00</span>
+                <span class="text-[8px] uppercase tracking-widest text-[#E8C2C6]">Days</span>
+              </div>
+              <div>
+                <span id="cd-hours" class="font-serif text-2xl font-bold block leading-none">00</span>
+                <span class="text-[8px] uppercase tracking-widest text-[#E8C2C6]">Hours</span>
+              </div>
+              <div>
+                <span id="cd-minutes" class="font-serif text-2xl font-bold block leading-none">00</span>
+                <span class="text-[8px] uppercase tracking-widest text-[#E8C2C6]">Minutes</span>
+              </div>
+              <div>
+                <span id="cd-seconds" class="font-serif text-2xl font-bold block leading-none">00</span>
+                <span class="text-[8px] uppercase tracking-widest text-[#E8C2C6]">Seconds</span>
+              </div>
+            </div>
+            <div class="vertical-text text-[10px] font-bold uppercase text-[#E8C2C6]/90 select-none">
+              OUR BIG DAY AWAITS!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Torn-Paper Bottom Brush Edge -->
+      <svg class="w-full h-8 block text-[#7D1928] -mt-px rotate-180" viewBox="0 0 460 40" preserveAspectRatio="none" fill="currentColor">
+        <path d="M0,26 Q25,14 55,22 T115,16 T178,24 T245,10 T312,22 T380,14 T460,24 L460,40 L0,40 Z"/>
+      </svg>
+    </section>
+
+
+    <!-- ========================================================================= -->
+    <!-- 5. BISMILLAH & Q.S. ADZ-DZARIYAT : 49 (Video 00:20-00:23) -->
+    <!-- ========================================================================= -->
+    <section class="py-10 px-6 bg-paper text-center relative overflow-hidden">
+      <!-- Top Wavy Burgundy Ribbon -->
+      <svg class="w-full h-5 text-[#7D1928] mb-6" viewBox="0 0 400 20" fill="none" preserveAspectRatio="none">
+        <path d="M0,10 Q25,0 50,10 T100,10 T150,10 T200,10 T250,10 T300,10 T350,10 T400,10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+
+      <!-- Botanical Leaf Twigs Left & Right -->
+      <svg class="absolute left-0 top-1/2 -translate-y-1/2 w-12 h-28 text-[#7D1928]/70 pointer-events-none" viewBox="0 0 48 120" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M4,115 Q20,65 16,10" stroke-linecap="round"/>
+        <path d="M14,35 Q28,28 30,18 Q20,20 14,35 Z" fill="#FAF5EE"/>
+        <path d="M16,58 Q32,52 34,42 Q22,45 16,58 Z" fill="#FAF5EE"/>
+        <path d="M14,82 Q28,78 30,68 Q20,70 14,82 Z" fill="#FAF5EE"/>
+      </svg>
+      <svg class="absolute right-0 top-1/2 -translate-y-1/2 w-12 h-28 text-[#7D1928]/70 -scale-x-100 pointer-events-none" viewBox="0 0 48 120" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M4,115 Q20,65 16,10" stroke-linecap="round"/>
+        <path d="M14,35 Q28,28 30,18 Q20,20 14,35 Z" fill="#FAF5EE"/>
+        <path d="M16,58 Q32,52 34,42 Q22,45 16,58 Z" fill="#FAF5EE"/>
+        <path d="M14,82 Q28,78 30,68 Q20,70 14,82 Z" fill="#FAF5EE"/>
+      </svg>
+
+      <div class="max-w-[290px] mx-auto relative z-10 py-3" data-aos="fade-up">
+        <p class="font-arabic text-2xl text-[#58101C] mb-4 tracking-wide" dir="rtl">
+          بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
+        </p>
+        <p class="font-hand text-[19px] leading-relaxed text-[#58101C]">
+          "And of all things We created two mates; perhaps you will remember."
+        </p>
+        <p class="font-hand text-base text-[#7D1928] font-bold mt-2">
+          Q.S. Adz-Dzariyat : 49
+        </p>
+        <p class="font-hand text-lg text-[#78555B] mt-4">
+          ~ <span data-bind="groom-nickname">Ricky</span> &amp; <span data-bind="bride-nickname">Nia</span> ~
+        </p>
+      </div>
+
+      <!-- Bottom Wavy Burgundy Ribbon -->
+      <svg class="w-full h-5 text-[#7D1928] mt-6" viewBox="0 0 400 20" fill="none" preserveAspectRatio="none">
+        <path d="M0,10 Q25,20 50,10 T100,10 T150,10 T200,10 T250,10 T300,10 T350,10 T400,10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </section>
+
+
+    <!-- ========================================================================= -->
+    <!-- 6. LOVE STORY / CERITA KITA (Scrapbook Polaroid Timeline) -->
+    <!-- ========================================================================= -->
+    <section id="story" class="py-12 px-5 bg-paper-alt relative overflow-hidden">
+      <div class="text-center mb-8" data-aos="fade-up">
+        <span class="font-hand text-lg text-[#A33847] tracking-wider block">Our Journey</span>
+        <h2 class="font-script text-[40px] text-[#7D1928] leading-none">Love Story</h2>
+      </div>
+
+      <div id="story-timeline" class="max-w-[360px] mx-auto space-y-6">
+        <!-- Rendered dynamically from config.js -->
+      </div>
+    </section>
+
+
+    <!-- ========================================================================= -->
+    <!-- 7. GALERI FOTO (Editorial Scrapbook Polaroid Grid) -->
+    <!-- ========================================================================= -->
+    <section id="gallery" class="py-12 px-5 bg-paper relative overflow-hidden">
+      <div class="text-center mb-8" data-aos="fade-up">
+        <span class="font-hand text-lg text-[#A33847] tracking-wider block">Captured Moments</span>
+        <h2 class="font-script text-[40px] text-[#7D1928] leading-none">Our Gallery</h2>
+      </div>
+
+      <div id="gallery-grid" class="grid grid-cols-2 gap-4 max-w-[380px] mx-auto">
+        <!-- Rendered dynamically from config.js -->
+      </div>
+    </section>
+
+
+    <!-- ========================================================================= -->
+    <!-- 8. WEDDING GIFT (Video 00:23-00:25 + Bank Transfer & Scalloped QRIS) -->
+    <!-- ========================================================================= -->
+    <section id="gift" class="py-12 px-5 bg-paper-alt text-center relative overflow-hidden">
+      <div class="max-w-[330px] mx-auto mb-7" data-aos="fade-up">
+        <div class="inline-flex items-center gap-2">
+          <i data-lucide="sparkles" class="w-4 h-4 text-[#A33847]"></i>
+          <h2 class="font-script text-[42px] text-[#7D1928] leading-none">Wedding Gift</h2>
+          <i data-lucide="sparkles" class="w-4 h-4 text-[#A33847]"></i>
+        </div>
+        <p class="font-hand text-[17px] text-[#58101C] mt-2 leading-snug">
+          Your presence is the most meaningful gift. But if you'd like to bless us further, we would be grateful for your kind gift.
+        </p>
+      </div>
+
+      <!-- Bank Accounts Container -->
+      <div id="bank-accounts" class="space-y-3.5 max-w-[340px] mx-auto mb-6">
+        <!-- Rendered dynamically from config.js -->
+      </div>
+
+      <!-- Scalloped Burgundy QRIS Card (Video 00:24) -->
+      <div class="max-w-[230px] mx-auto mb-6" data-aos="zoom-in">
+        <div class="scalloped-card">
+          <div class="scalloped-inner text-center">
+            <span class="font-hand text-lg font-bold text-[#7D1928] block mb-1.5">QRIS Transfer</span>
+            <div class="w-40 h-40 mx-auto p-1.5 rounded-lg border border-[#7D1928]/20 bg-white overflow-hidden">
+              <img id="qris-image" src="assets/images/qris.jpg" alt="QRIS Gift" class="w-full h-full object-contain">
+            </div>
+            <p class="text-[10px] text-[#78555B] mt-2">GoPay • OVO • Dana • M-Banking</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gift Address & WhatsApp Confirmation Button (Video 00:25) -->
+      <div class="max-w-[320px] mx-auto" data-aos="fade-up">
+        <p class="font-hand text-[16px] text-[#58101C] mb-3 leading-snug">
+          Thinking of sending a physical gift? Drop us a message on WhatsApp and we'll share our details with you!
+        </p>
+        <a id="gift-wa-btn" href="https://wa.me/6281234567890?text=Halo%20Ricky%20%26%20Nia%2C%20saya%20ingin%20konfirmasi%20pengiriman%20wedding%20gift" target="_blank" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#7D1928] hover:bg-[#58101C] text-[#FAF5EE] font-hand text-lg tracking-wide shadow-md transition-all active:scale-95">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>WhatsApp Confirmation</span>
+        </a>
+      </div>
+    </section>
+
+
+    <!-- ========================================================================= -->
+    <!-- 9. LEAVE YOUR WISHES / RSVP (Burgundy Card — Video 00:25 + Live Guestbook) -->
+    <!-- ========================================================================= -->
+    <section id="rsvp" class="py-12 px-5 bg-paper relative overflow-hidden">
+      <div class="text-center max-w-[330px] mx-auto mb-6" data-aos="fade-up">
+        <h2 class="font-script text-[42px] text-[#7D1928] leading-none">Leave Your Wishes!</h2>
+        <p class="font-hand text-[17px] text-[#58101C] mt-2 leading-snug">
+          Please let us know if you'll be celebrating with us and leave your prayers and wishes here!
+        </p>
+      </div>
+
+      <!-- Deep Burgundy RSVP Form Card -->
+      <div class="max-w-[360px] mx-auto bg-burgundy-brush text-[#FAF5EE] p-5 rounded-3xl shadow-xl" data-aos="fade-up">
+        <p class="font-hand text-[15px] text-[#F5E1E3] mb-4 leading-snug">
+          Your prayers and warm wishes mean the world to us :)<br>
+          So don't forget to leave it here.
+        </p>
+
+        <form id="rsvp-form" class="space-y-3.5 text-left">
+          <div>
+            <label for="rsvp-name" class="block font-hand text-base text-[#FAF5EE] mb-1">Name</label>
+            <input type="text" id="rsvp-name" required placeholder="Your name" class="w-full px-3.5 py-2.5 rounded-xl bg-white text-[#3B1A20] text-xs placeholder:text-[#78555B]/60 focus:outline-none focus:ring-2 focus:ring-[#E8C2C6]">
+          </div>
+
+          <!-- Attendance 2-Button Toggle (Video 00:25) -->
+          <div>
+            <label class="block font-hand text-base text-[#FAF5EE] mb-1">Attendance</label>
+            <input type="hidden" id="rsvp-status" value="Hadir">
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" data-attendance="Hadir" class="attendance-btn active py-2.5 rounded-xl text-xs font-semibold cursor-pointer">
+                Attending
+              </button>
+              <button type="button" data-attendance="Tidak Hadir" class="attendance-btn py-2.5 rounded-xl text-xs font-semibold cursor-pointer">
+                Not Attending
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label for="rsvp-guests" class="block font-hand text-base text-[#FAF5EE] mb-1">Number of Guests</label>
+            <input type="number" id="rsvp-guests" min="1" max="10" value="1" class="w-full px-3.5 py-2.5 rounded-xl bg-white text-[#3B1A20] text-xs focus:outline-none focus:ring-2 focus:ring-[#E8C2C6]">
+          </div>
+
+          <div>
+            <label for="rsvp-message" class="block font-hand text-base text-[#FAF5EE] mb-1">Wishes</label>
+            <textarea id="rsvp-message" required rows="3" placeholder="Share a warm wish for the celebration..." class="w-full px-3.5 py-2.5 rounded-xl bg-white text-[#3B1A20] text-xs placeholder:text-[#78555B]/60 focus:outline-none focus:ring-2 focus:ring-[#E8C2C6] resize-none"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-[#FAF5EE] hover:bg-[#F5E1E3] text-[#7D1928] font-bold text-xs uppercase tracking-wider transition-all active:scale-[0.98] shadow cursor-pointer">
+            Send my RSVP
+          </button>
+        </form>
+
+        <!-- Live Guestbook Wishes List -->
+        <div class="mt-6 pt-5 border-t border-white/20">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="font-hand text-lg text-white flex items-center gap-1.5">
+              <i data-lucide="heart" class="w-4 h-4 fill-current text-[#E8C2C6]"></i>
+              <span>Warm Wishes</span>
+            </h4>
+            <span id="wishes-count" class="text-[10px] px-2.5 py-0.5 rounded-full bg-white/15 text-[#F5E1E3]">3 ucapan</span>
+          </div>
+          <div id="rsvp-messages-list" class="space-y-2.5 max-h-60 overflow-y-auto pr-1">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- "Click to Go Back" Pill Button (Video 00:25) -->
+      <div class="text-center mt-8" data-aos="fade-up">
+        <a href="#hero" class="inline-flex items-center gap-2 px-7 py-2.5 rounded-full bg-[#7D1928] hover:bg-[#58101C] text-[#FAF5EE] font-hand text-xl tracking-wide shadow-md transition-all active:scale-95">
+          <i data-lucide="arrow-up" class="w-4 h-4"></i>
+          <span>Click to Go Back</span>
+        </a>
+      </div>
+    </section>
+
+
+    <!-- ========================================================================= -->
+    <!-- 10. FOOTER -->
+    <!-- ========================================================================= -->
+    <footer class="pt-6 pb-28 px-6 bg-paper text-center relative">
+      <div class="max-w-[300px] mx-auto">
+        <p class="font-hand text-base text-[#78555B]">With love &amp; gratitude,</p>
+        <h3 class="font-script text-3xl text-[#7D1928] mt-0.5">
+          <span data-bind="groom-nickname">Ricky</span> &amp; <span data-bind="bride-nickname">Nia</span>
+        </h3>
+        <div class="w-14 h-px bg-[#7D1928]/30 mx-auto my-3"></div>
+        <p class="text-[10px] text-[#78555B]/80">© 2027 The Wedding of Ricky &amp; Nia • Crafted with Love</p>
+      </div>
+    </footer>
+
+  </div>
+
+
+  <!-- ========================================================================= -->
+  <!-- FLOATING BOTTOM NAVIGATION (Apple-Style Liquid Glass & Draggable) -->
+  <!-- ========================================================================= -->
+  <nav id="bottom-navigation" class="bottom-nav liquid-glass-nav hidden justify-between items-center">
+    <span class="liquid-glass-sheen" aria-hidden="true"></span>
+    <span id="nav-liquid-pill" class="nav-liquid-pill" aria-hidden="true"></span>
+    <a href="#hero" class="nav-link active">
+      <i data-lucide="home" class="w-4 h-4"></i>
+      <span class="text-[9px] mt-0.5">Home</span>
+    </a>
+    <a href="#couple" class="nav-link">
+      <i data-lucide="heart" class="w-4 h-4"></i>
+      <span class="text-[9px] mt-0.5">Couple</span>
+    </a>
+    <a href="#event" class="nav-link">
+      <i data-lucide="calendar" class="w-4 h-4"></i>
+      <span class="text-[9px] mt-0.5">Date</span>
+    </a>
+    <a href="#gallery" class="nav-link">
+      <i data-lucide="image" class="w-4 h-4"></i>
+      <span class="text-[9px] mt-0.5">Gallery</span>
+    </a>
+    <a href="#gift" class="nav-link">
+      <i data-lucide="gift" class="w-4 h-4"></i>
+      <span class="text-[9px] mt-0.5">Gift</span>
+    </a>
+    <a href="#rsvp" class="nav-link">
+      <i data-lucide="message-square" class="w-4 h-4"></i>
+      <span class="text-[9px] mt-0.5">RSVP</span>
+    </a>
+  </nav>
+
+  <!-- JAVASCRIPT LIBRARIES & SCRIPTS -->
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
